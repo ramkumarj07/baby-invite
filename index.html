@@ -1,0 +1,192 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Baby Shower Invitation</title>
+
+<style>
+@import url('https://fonts.googleapis.com/css2?family=Great+Vibes&family=Poppins:wght@400&display=swap');
+
+body {
+  margin:0;
+  font-family:'Poppins',sans-serif;
+  background: linear-gradient(135deg,#0f2027,#203a43,#2c5364);
+  color:white;
+  text-align:center;
+}
+
+/* START SCREEN */
+#startScreen {
+  height:100vh;
+  display:flex;
+  flex-direction:column;
+  justify-content:center;
+  align-items:center;
+}
+
+.startBtn {
+  padding:15px 30px;
+  border:none;
+  border-radius:30px;
+  background:#ff4d88;
+  color:white;
+  font-size:18px;
+  cursor:pointer;
+}
+
+/* INVITE */
+#invite {
+  display:none;
+  padding:20px;
+}
+
+.card {
+  background: rgba(0,0,0,0.7);
+  padding:25px;
+  border-radius:20px;
+  max-width:350px;
+  margin:auto;
+}
+
+h1 {
+  font-family:'Great Vibes',cursive;
+  font-size:38px;
+  color:#ff66cc;
+}
+
+/* HINT IN SECOND PAGE */
+.hint2 {
+  font-size:18px;
+  color:#ffd1dc;
+  margin:10px 0;
+  animation: bounce 1s infinite;
+}
+
+@keyframes bounce {
+  0%,100% { transform: translateY(0); }
+  50% { transform: translateY(10px); }
+}
+
+img {
+  width:100%;
+  border-radius:15px;
+  margin-top:10px;
+}
+
+.btn {
+  margin:8px;
+  padding:10px 15px;
+  border:none;
+  border-radius:20px;
+  background:#ff4d88;
+  color:white;
+  cursor:pointer;
+}
+
+/* FLOATING */
+.toy {
+  position:fixed;
+  font-size:25px;
+  animation:float 8s linear infinite;
+}
+@keyframes float {
+  0%{transform:translateY(100vh);}
+  100%{transform:translateY(-10vh);}
+}
+</style>
+</head>
+
+<body>
+
+<!-- START -->
+<div id="startScreen">
+  <h1>💖 You Have a Special Invitation 💖</h1>
+  <button class="startBtn" onclick="startInvite()">Tap to Reveal</button>
+</div>
+
+<!-- INVITE -->
+<div id="invite">
+  <div class="card">
+    <h1>Baby Shower</h1>
+    <h2>Vahini Aravind</h2>
+
+    <p>📅 19 April 2026</p>
+    <p>⏰ 11 AM - 1 PM</p>
+    <p>📍 MTR Illam, Pagasalai</p>
+
+    <img src="pagasalai home.jpeg">
+
+    <p>👀 Visitors: <span id="count">Loading...</span></p>
+
+    <button class="btn" onclick="openMap()">📍 Location</button>
+    <button class="btn" onclick="share()">📲 Share</button>
+
+    <!-- 👇 NEW POSITION -->
+    <p class="hint2">⬇️ Click to see invitation ⬇️</p>
+
+    <button class="btn" onclick="openRSVP()">📝 RSVP</button>
+  </div>
+</div>
+
+<!-- MUSIC -->
+<audio id="music" loop>
+  <source src="music.mp3">
+</audio>
+
+<!-- 🎤 VOICE -->
+<audio id="voice">
+  <source src="voice.mp3">
+</audio>
+
+<script>
+
+function startInvite(){
+  document.getElementById("startScreen").style.display="none";
+  document.getElementById("invite").style.display="block";
+
+  // 🎤 Play Tamil voice
+  document.getElementById("voice").play();
+
+  // 🎵 Background music
+  const music = document.getElementById("music");
+  music.volume = 0.4;
+  music.play();
+
+  startToys();
+}
+
+function startToys(){
+  let icons=["🧸","🍼","🎈","👶","✨","💖"];
+  setInterval(()=>{
+    let t=document.createElement("div");
+    t.className="toy";
+    t.innerHTML=icons[Math.floor(Math.random()*icons.length)];
+    t.style.left=Math.random()*100+"vw";
+    document.body.appendChild(t);
+    setTimeout(()=>t.remove(),8000);
+  },500);
+}
+
+function openMap(){
+  window.open("https://maps.app.goo.gl/Za1f2zqoDosJzxKN9");
+}
+
+function share(){
+  window.open("https://wa.me/?text=You're invited to Baby Shower 💖");
+}
+
+function openRSVP(){
+  window.open("https://docs.google.com/forms/d/e/1FAIpQLSdpiH4tXlHZeA6vfTv1DWvJ0KwuGq59FlHYIwzlJ1d-rJCVHQ/viewform?usp=header");
+}
+
+fetch('https://api.countapi.xyz/hit/vahini-babyshower/visits')
+.then(res => res.json())
+.then(data => {
+  document.getElementById('count').innerText = data.value;
+});
+
+</script>
+
+</body>
+</html>
